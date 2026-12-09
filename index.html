@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KLU project : Sign in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+  <main class="landing">
+    <section class="landing-info">
+      <h1>KLU project</h1>
+    <p>First we want to create the voter account frist. </p>
+    <p>By using following steps create the account:
+      <ul class="checks">
+        <li>first enter your full name. </li>
+        <li>enter your voter id, Date Of Birth, Email, And create a password</li>
+        <li>after that click on voter login and enter voter id and password then click login  </li>
+        <li>click on vote option, where vote click cast my vote an dconform the vote, it will a give recept code (note the recept code), go to verify recept and enter the code    </li>
+      </ul>
+    </section>
+
+    <section class="landing-form">
+      <div class="auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="login" role="tab">Voter login</button>
+          <button class="tab" data-tab="signup" role="tab">Create account</button>
+          <button class="tab" data-tab="admin" role="tab">Admin</button>
+        </div>
+
+        <!-- Voter login -->
+        <form id="form-login" data-panel="login" novalidate>
+          <div class="field"><label for="l-id">Email or Voter ID</label><input id="l-id" autocomplete="username" required></div>
+          <div class="field"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password" required></div>
+          <p class="error" id="l-err" role="alert"></p>
+          <button class="btn" style="width:100%">Log in</button>
+        </form>
+
+        <!-- Signup -->
+        <form id="form-signup" data-panel="signup" class="hidden" novalidate>
+          <div class="field"><label for="s-name">Full name</label><input id="s-name" autocomplete="name" required></div>
+          <div class="field-row">
+            <div class="field"><label for="s-vid">Voter ID</label><input id="s-vid" placeholder="e.g. 2500049" required></div>
+            <div class="field"><label for="s-dob">Date of birth</label><input id="s-dob" type="date" required></div>
+          </div>
+          <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required></div>
+          <div class="field-row">
+            <div class="field"><label for="s-pw">Password</label><input id="s-pw" type="password" autocomplete="new-password" required></div>
+            <div class="field"><label for="s-pw2">Confirm password</label><input id="s-pw2" type="password" autocomplete="new-password" required></div>
+          </div>
+          <p class="muted" style="margin-bottom:.6rem">Use 6+ characters with at least one letter and one number. You must be 18 or older.</p>
+          <p class="error" id="s-err" role="alert"></p>
+          <button class="btn" style="width:100%">Create account</button>
+        </form>
+
+        <!-- Admin login -->
+        <form id="form-admin" data-panel="admin" class="hidden" novalidate>
+          <div class="notice">Admin access is for the election office only.</div>
+          <div class="field"><label for="a-name">Admin name</label><input id="a-name" autocomplete="username" required></div>
+          <div class="field"><label for="a-pw">Admin password</label><input id="a-pw" type="password" autocomplete="current-password" required></div>
+          <p class="error" id="a-err" role="alert"></p>
+          <button class="btn" style="width:100%">Log in as admin</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="hidden" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
